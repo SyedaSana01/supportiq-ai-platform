@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics &amp; Reporting (Mobile) — SupportIQ AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#5046E5',
+        'primary-soft': '#F1F0FF',
+        'on-primary-soft': '#321ED2',
+        'surface': '#F8FAFC',
+        'on-surface': '#111827',
+        'surface-card': '#FFFFFF',
+        'on-surface-muted': '#64748B',
+        'border': '#E5E7EB',
+        'neutral-subtle': '#F1F5F9',
+        'on-neutral-subtle': '#334155',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-soft': '#DCFCE7',
+        'on-success-soft': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#111827',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'danger': '#EF4444',
+        'on-danger': '#1C1C1C',
+        'danger-soft': '#FEE2E2',
+        'on-danger-soft': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Top App Bar -->
+    <header class="h-14 px-gutter-lg bg-surface-card border-b border-border flex items-center justify-between gap-gutter-sm sticky top-0 z-20">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../main-dashboard-mobile/MainDashboardMobile.html" aria-label="Back to Overview" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-muted hover:text-on-surface hover:bg-neutral-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors shrink-0">
+          <i data-lucide="chevron-left" class="w-5 h-5" aria-hidden="true"></i>
+        </a>
+        <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Analytics</h1>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button id="export-toast-btn" type="button" aria-label="Export report" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-card border border-border text-on-surface-muted hover:text-on-surface hover:bg-neutral-subtle cursor-pointer">
+          <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-md shrink-0" data-design-text-token="label-md">SJ</span>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 flex flex-col gap-gutter-md pb-gutter-lg">
+
+      <!-- Demo Badge + Date Range -->
+      <section class="px-gutter-lg pt-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-neutral-subtle text-on-neutral-subtle font-label text-label-sm" data-design-text-token="label-sm">
+            <i data-lucide="info" class="w-3 h-3" aria-hidden="true"></i>
+            Sample demonstration data
+          </span>
+        </div>
+
+        <div role="group" aria-label="Date range" class="inline-flex items-center bg-surface-card border border-border rounded p-1 self-start">
+          <button type="button" data-range="7d" class="range-btn px-gutter-md py-1 rounded-sm font-label text-label-sm text-on-surface-muted hover:text-on-surface cursor-pointer" data-design-text-token="label-sm">7 days</button>
+          <button type="button" data-range="30d" class="range-btn px-gutter-md py-1 rounded-sm bg-primary-soft text-on-primary-soft font-label text-label-sm cursor-pointer" data-design-text-token="label-sm">30 days</button>
+          <button type="button" data-range="90d" class="range-btn px-gutter-md py-1 rounded-sm font-label text-label-sm text-on-surface-muted hover:text-on-surface cursor-pointer" data-design-text-token="label-sm">90 days</button>
+        </div>
+      </section>
+
+      <!-- 2x2 Metrics Grid -->
+      <section aria-label="Key analytics metrics" class="px-gutter-lg grid grid-cols-2 gap-gutter-sm">
+        <article class="bg-surface-card border border-border rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">AI Resolution</span>
+          <div class="flex items-baseline justify-between gap-1">
+            <p id="kpi-res" class="font-display text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">78.1%</p>
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+4.8%</span>
+          </div>
+        </article>
+
+        <article class="bg-surface-card border border-border rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">CSAT Score</span>
+          <div class="flex items-baseline justify-between gap-1">
+            <p id="kpi-csat" class="font-display text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">4.7</p>
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+0.3</span>
+          </div>
+        </article>
+
+        <article class="bg-surface-card border border-border rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Escalations</span>
+          <div class="flex items-baseline justify-between gap-1">
+            <p id="kpi-esc" class="font-display text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">21.9%</p>
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-warning-soft text-on-warning-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">-3.1%</span>
+          </div>
+        </article>
+
+        <article class="bg-surface-card border border-border rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Unanswered</span>
+          <div class="flex items-baseline justify-between gap-1">
+            <p id="kpi-unans" class="font-display text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">42</p>
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-danger-soft text-on-danger-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">1.7%</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Volume Chart Card -->
+      <section class="px-gutter-lg">
+        <article class="bg-surface-card border border-border rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Conversation Volume</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Weekly inbound enquiries</p>
+            </div>
+            <span class="font-label text-label-sm text-on-primary-soft tabular-nums" data-design-text-token="label-sm">2,486 total</span>
+          </div>
+
+          <svg viewBox="0 0 320 120" class="w-full h-32" role="img" aria-label="Weekly conversation volume chart">
+            <line x1="28" y1="16" x2="310" y2="16" stroke="#E5E7EB"></line>
+            <line x1="28" y1="54" x2="310" y2="54" stroke="#E5E7EB"></line>
+            <line x1="28" y1="92" x2="310" y2="92" stroke="#E5E7EB"></line>
+            <text x="22" y="20" text-anchor="end" fill="#64748B" font-size="10" font-family="Inter, sans-serif">750</text>
+            <text x="22" y="58" text-anchor="end" fill="#64748B" font-size="10" font-family="Inter, sans-serif">400</text>
+            <text x="22" y="96" text-anchor="end" fill="#64748B" font-size="10" font-family="Inter, sans-serif">0</text>
+            <polygon points="36,72 104,58 172,46 240,34 306,20 306,92 36,92" fill="#F1F0FF" opacity="0.8"></polygon>
+            <polyline fill="none" stroke="#635BFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" points="36,72 104,58 172,46 240,34 306,20"></polyline>
+            <circle cx="306" cy="20" r="3.5" fill="#635BFF"></circle>
+            <text x="36" y="110" text-anchor="middle" fill="#64748B" font-size="10" font-family="Inter, sans-serif">W1</text>
+            <text x="104" y="110" text-anchor="middle" fill="#64748B" font-size="10" font-family="Inter, sans-serif">W2</text>
+            <text x="172" y="110" text-anchor="middle" fill="#64748B" font-size="10" font-family="Inter, sans-serif">W3</text>
+            <text x="240" y="110" text-anchor="middle" fill="#64748B" font-size="10" font-family="Inter, sans-serif">W4</text>
+            <text x="306" y="110" text-anchor="end" fill="#64748B" font-size="10" font-family="Inter, sans-serif">W5</text>
+          </svg>
+        </article>
+      </section>
+
+      <!-- Top Unanswered Questions -->
+      <section class="px-gutter-lg">
+        <article class="bg-surface-card border border-border rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Top Unanswered Gaps</h2>
+            <a href="../knowledge-base/KnowledgeBase.html" class="font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">Open KB</a>
+          </div>
+
+          <div class="divide-y divide-border">
+            <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="min-w-0">
+                <p class="font-body text-body-sm text-on-surface truncate" data-design-text-token="body-sm">&#34;Wholesale bulk discount tiers?&#34;</p>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">18 asks · Ava</p>
+              </div>
+              <a href="../knowledge-base/KnowledgeBase.html" class="px-2 py-1 rounded bg-primary-soft text-on-primary-soft font-label text-label-sm shrink-0" data-design-text-token="label-sm">+ Add Doc</a>
+            </div>
+
+            <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="min-w-0">
+                <p class="font-body text-body-sm text-on-surface truncate" data-design-text-token="body-sm">&#34;EU VAT reverse-charge invoice?&#34;</p>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">14 asks · Nova</p>
+              </div>
+              <a href="../knowledge-base/KnowledgeBase.html" class="px-2 py-1 rounded bg-primary-soft text-on-primary-soft font-label text-label-sm shrink-0" data-design-text-token="label-sm">+ Add Doc</a>
+            </div>
+
+            <div class="pt-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="min-w-0">
+                <p class="font-body text-body-sm text-on-surface truncate" data-design-text-token="body-sm">&#34;Pregnancy-safe serum guide?&#34;</p>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">10 asks · Nova</p>
+              </div>
+              <a href="../knowledge-base/KnowledgeBase.html" class="px-2 py-1 rounded bg-primary-soft text-on-primary-soft font-label text-label-sm shrink-0" data-design-text-token="label-sm">+ Add Doc</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Mobile Admin Navigation -->
+    <nav aria-label="Mobile admin navigation" class="sticky bottom-0 z-20 bg-surface-card border-t border-border px-gutter-sm py-gutter-xs grid grid-cols-4 gap-1">
+      <a href="../main-dashboard-mobile/MainDashboardMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-on-surface-muted hover:text-on-surface transition-colors">
+        <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Overview</span>
+      </a>
+      <a href="../conversation-inbox-mobile/ConversationInboxMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-on-surface-muted hover:text-on-surface transition-colors">
+        <i data-lucide="inbox" class="w-4 h-4" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Inbox</span>
+      </a>
+      <a href="../human-handover-mobile/HumanHandoverMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-on-surface-muted hover:text-on-surface transition-colors">
+        <i data-lucide="user-check" class="w-4 h-4" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Handover</span>
+      </a>
+      <a href="#" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded bg-primary-soft text-on-primary-soft">
+        <i data-lucide="bar-chart-3" class="w-4 h-4" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Analytics</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var stats = {
+        '7d': { res: '79.9%', csat: '4.8', esc: '20.1%', unans: '11' },
+        '30d': { res: '78.1%', csat: '4.7', esc: '21.9%', unans: '42' },
+        '90d': { res: '77.2%', csat: '4.6', esc: '22.8%', unans: '118' }
+      };
+
+      document.querySelectorAll('.range-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var range = btn.getAttribute('data-range');
+          document.querySelectorAll('.range-btn').forEach(function (b) {
+            b.className = 'range-btn px-gutter-md py-1 rounded-sm font-label text-label-sm text-on-surface-muted hover:text-on-surface cursor-pointer';
+          });
+          btn.className = 'range-btn px-gutter-md py-1 rounded-sm bg-primary-soft text-on-primary-soft font-label text-label-sm cursor-pointer';
+
+          var d = stats[range];
+          if (d) {
+            document.getElementById('kpi-res').textContent = d.res;
+            document.getElementById('kpi-csat').textContent = d.csat;
+            document.getElementById('kpi-esc').textContent = d.esc;
+            document.getElementById('kpi-unans').textContent = d.unans;
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

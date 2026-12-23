@@ -1,0 +1,850 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agents — SupportIQ AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#5046E5',
+        'primary-soft': '#F1F0FF',
+        'on-primary-soft': '#321ED2',
+        'surface': '#F8FAFC',
+        'on-surface': '#111827',
+        'surface-card': '#FFFFFF',
+        'on-surface-muted': '#64748B',
+        'border': '#E5E7EB',
+        'neutral-subtle': '#F1F5F9',
+        'on-neutral-subtle': '#334155',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-soft': '#DCFCE7',
+        'on-success-soft': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#111827',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'danger': '#EF4444',
+        'on-danger': '#1C1C1C',
+        'danger-soft': '#FEE2E2',
+        'on-danger-soft': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-on-surface/30 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-surface-card border-r border-border flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Top Brand & Navigation -->
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-16 px-gutter-xl flex items-center justify-between border-b border-border">
+          <a href="../main-dashboard/MainDashboard.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"></path>
+              </svg>
+            </span>
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">SupportIQ AI</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-muted hover:bg-neutral-subtle hover:text-on-surface">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../main-dashboard/MainDashboard.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:bg-neutral-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+            </span>
+          </a>
+
+          <a href="../ai-agent-management/AIAgentManagement.html" aria-current="page" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-primary-soft text-on-primary-soft transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="bot" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">AI Agents</span>
+            </span>
+          </a>
+
+          <a href="../knowledge-base/KnowledgeBase.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:bg-neutral-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="book-open" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Knowledge Base</span>
+            </span>
+          </a>
+
+          <a href="../conversation-inbox/ConversationInbox.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:bg-neutral-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="inbox" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Conversations</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary-soft text-on-primary-soft tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">12</span>
+            </span>
+          </a>
+
+          <a href="../human-handover/HumanHandover.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:bg-neutral-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="user-check" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Human Handover</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-warning-soft text-on-warning-soft tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">4</span>
+            </span>
+          </a>
+
+          <a href="../analytics/Analytics.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:bg-neutral-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="bar-chart-3" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Analytics</span>
+            </span>
+          </a>
+
+          <a href="../integrations/Integrations.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:bg-neutral-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="blocks" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Integrations</span>
+            </span>
+          </a>
+
+          <a href="../settings-billing/SettingsBilling.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:bg-neutral-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Sidebar: Help Centre, Subscription, User Profile -->
+      <div class="p-gutter-md border-t border-border flex flex-col gap-gutter-md">
+        <a href="../public-customer-chat/PublicCustomerChat.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:bg-neutral-subtle hover:text-on-surface transition-colors duration-state-change">
+          <i data-lucide="help-circle" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Help Centre</span>
+        </a>
+
+        <!-- Subscription Status -->
+        <div class="px-gutter-md py-gutter-md rounded bg-surface border border-border flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Professional Plan</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">2,486 / 10,000 monthly chats</p>
+        </div>
+
+        <!-- User Profile -->
+        <div class="flex items-center gap-gutter-md px-gutter-sm py-gutter-xs">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md shrink-0" data-design-text-token="label-md">SJ</span>
+          <div class="min-w-0 flex-1">
+            <p class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">Sarah Jenkins</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">Admin · Dermviya</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Navigation Bar (Shell Parity) -->
+      <header class="h-16 bg-surface-card border-b border-border px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-lg sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-card border border-border text-on-surface hover:bg-neutral-subtle">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">AI Agents</h1>
+        </div>
+
+        <!-- Global Search & Utility Actions -->
+        <div class="flex items-center gap-gutter-md flex-1 justify-end max-w-2xl">
+          <div class="hidden sm:block w-full max-w-xs">
+            <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-full">
+              <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search</span>
+              <span aria-hidden="true" class="absolute left-3 text-on-surface-muted pointer-events-none">
+                <i data-lucide="search" class="w-4 h-4"></i>
+              </span>
+              <input type="search" placeholder="Search conversations, agents, docs..." class="w-full pl-9 pr-gutter-md py-gutter-sm rounded bg-surface border border-border text-on-surface font-body text-body-sm placeholder:text-on-surface-muted focus:bg-surface-card focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+            </label>
+          </div>
+
+          <button type="button" class="hidden md:inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface hover:bg-neutral-subtle transition-colors duration-state-change cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Dermviya Global</span>
+            <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-on-surface-muted" aria-hidden="true"></i>
+          </button>
+
+          <div class="relative">
+            <button id="notif-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface-card text-on-surface-muted border border-border hover:bg-neutral-subtle hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change cursor-pointer">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <button type="button" aria-label="Account menu" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-md">SJ</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace Canvas -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Page Header -->
+        <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Your AI Agents</h2>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Create, configure and monitor intelligent support agents.</p>
+          </div>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change cursor-pointer">
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Add New Agent</span>
+          </button>
+        </section>
+
+        <!-- Agent Cards Grid -->
+        <section aria-label="Configured AI Agents" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Agent 1: Nova -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-primary rounded-md p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary-soft text-on-primary-soft shrink-0">
+                    <i data-lucide="sparkles" class="w-5 h-5" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Nova</h3>
+                    <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">General Customer Support</p>
+                  </div>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-soft text-on-success-soft">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+                </span>
+              </header>
+
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Handles tier-1 enquiries, company policy lookups, and account guidance across web and email.</p>
+
+              <dl class="grid grid-cols-3 gap-gutter-sm pt-gutter-md border-t border-border">
+                <div>
+                  <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Handled</dt>
+                  <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">1,284</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sources</dt>
+                  <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">14 docs</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Last active</dt>
+                  <dd class="font-body text-body-sm text-on-surface tabular-nums mt-0.5" data-design-text-token="body-sm">2m ago</dd>
+                </div>
+              </dl>
+            </div>
+
+            <footer class="flex items-center gap-gutter-sm pt-gutter-md border-t border-border">
+              <button type="button" data-agent="Nova" data-role="General Customer Support" data-action="edit" class="agent-action-btn flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface hover:bg-neutral-subtle transition-colors duration-state-change cursor-pointer">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Edit</span>
+              </button>
+              <a href="../ai-agent-playground/AIAgentPlayground.html?agent=Nova" class="flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded bg-primary-soft text-on-primary-soft hover:bg-border transition-colors duration-state-change cursor-pointer shrink-0">
+                <i data-lucide="play" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Test</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Agent 2: Ava -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-border rounded-md p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-success-soft text-on-success-soft shrink-0">
+                    <i data-lucide="shopping-bag" class="w-5 h-5" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ava</h3>
+                    <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">E-commerce Support</p>
+                  </div>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-soft text-on-success-soft">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+                </span>
+              </header>
+
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Specialises in order tracking, shipping estimates, returns, and product recommendations.</p>
+
+              <dl class="grid grid-cols-3 gap-gutter-sm pt-gutter-md border-t border-border">
+                <div>
+                  <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Handled</dt>
+                  <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">846</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sources</dt>
+                  <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">9 docs</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Last active</dt>
+                  <dd class="font-body text-body-sm text-on-surface tabular-nums mt-0.5" data-design-text-token="body-sm">11m ago</dd>
+                </div>
+              </dl>
+            </div>
+
+            <footer class="flex items-center gap-gutter-sm pt-gutter-md border-t border-border">
+              <button type="button" data-agent="Ava" data-role="E-commerce Support" data-action="edit" class="agent-action-btn flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface hover:bg-neutral-subtle transition-colors duration-state-change cursor-pointer">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Edit</span>
+              </button>
+              <a href="../ai-agent-playground/AIAgentPlayground.html?agent=Ava" class="flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded bg-primary-soft text-on-primary-soft hover:bg-border transition-colors duration-state-change cursor-pointer shrink-0">
+                <i data-lucide="play" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Test</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Agent 3: Alex -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-border rounded-md p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-neutral-subtle text-on-neutral-subtle shrink-0">
+                    <i data-lucide="terminal" class="w-5 h-5" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Alex</h3>
+                    <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Technical Support</p>
+                  </div>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-soft text-on-success-soft">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+                </span>
+              </header>
+
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Resolves API authentication, webhook retries, SAML SSO setup, and SDK troubleshooting.</p>
+
+              <dl class="grid grid-cols-3 gap-gutter-sm pt-gutter-md border-t border-border">
+                <div>
+                  <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Handled</dt>
+                  <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">356</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sources</dt>
+                  <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">21 docs</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Last active</dt>
+                  <dd class="font-body text-body-sm text-on-surface tabular-nums mt-0.5" data-design-text-token="body-sm">38m ago</dd>
+                </div>
+              </dl>
+            </div>
+
+            <footer class="flex items-center gap-gutter-sm pt-gutter-md border-t border-border">
+              <button type="button" data-agent="Alex" data-role="Technical Support" data-action="edit" class="agent-action-btn flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface hover:bg-neutral-subtle transition-colors duration-state-change cursor-pointer">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Edit</span>
+              </button>
+              <a href="../ai-agent-playground/AIAgentPlayground.html?agent=Alex" class="flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded bg-primary-soft text-on-primary-soft hover:bg-border transition-colors duration-state-change cursor-pointer shrink-0">
+                <i data-lucide="play" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Test</span>
+              </a>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Agent Configuration Panel with 6 Tabs -->
+        <section aria-label="Agent Configuration" class="bg-surface-card border border-border rounded-md shadow-sm flex flex-col">
+
+          <!-- Configuration Header -->
+          <header class="px-gutter-xl py-gutter-lg border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <h3 id="config-agent-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Configure Nova</h3>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm" id="config-agent-role" data-design-text-token="label-sm">General Customer Support</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Adjust identity, tone, knowledge sources, confidence thresholds, and handover rules.</p>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <a data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" href="../ai-agent-playground/AIAgentPlayground.html" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface-card text-on-surface border border-border hover:bg-neutral-subtle transition-colors duration-state-change cursor-pointer">
+                <i data-lucide="flask-conical" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Test in Playground</span>
+              </a>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change cursor-pointer">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Save Changes</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Configuration Tabs Bar -->
+          <div role="tablist" aria-label="Agent configuration sections" class="px-gutter-xl border-b border-border flex items-center gap-gutter-xl overflow-x-auto">
+            <button type="button" role="tab" aria-selected="true" data-tab="general" class="config-tab shrink-0 py-gutter-md border-b-2 border-primary text-on-primary-soft font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-lg">General</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="personality" class="config-tab shrink-0 py-gutter-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-lg">Personality</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="knowledge" class="config-tab shrink-0 py-gutter-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-lg">Knowledge</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="behaviour" class="config-tab shrink-0 py-gutter-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-lg">Behaviour</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="escalation" class="config-tab shrink-0 py-gutter-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-lg">Escalation</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="testing" class="config-tab shrink-0 py-gutter-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-lg">Testing</span>
+            </button>
+          </div>
+
+          <!-- Tab Panels -->
+          <div class="p-gutter-xl">
+
+            <!-- TAB 1: General -->
+            <div id="tab-general" role="tabpanel" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+              <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Agent name</span>
+                    <input id="input-agent-name" type="text" value="Nova" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  </label>
+
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Role / Specialisation</span>
+                    <input type="text" value="General Customer Support" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  </label>
+                </div>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Agent description</span>
+                  <textarea rows="2" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">Handles tier-1 enquiries, company policy lookups, and account guidance across web and email.</textarea>
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Welcome message</span>
+                  <textarea rows="2" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">Hi! I&#39;m Nova, your AI assistant. How can I help you today?</textarea>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Shown automatically when a customer opens a new chat session.</span>
+                </label>
+              </div>
+
+              <!-- Profile Icon Selector -->
+              <div class="lg:col-span-4 bg-surface border border-border rounded-md p-gutter-lg flex flex-col gap-gutter-md h-fit">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Profile icon</span>
+                <div class="flex items-center gap-gutter-md">
+                  <span class="inline-flex items-center justify-center w-14 h-14 rounded-md bg-primary text-on-primary">
+                    <i data-lucide="sparkles" class="w-6 h-6" aria-hidden="true"></i>
+                  </span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Clean geometric mark displayed in the widget header.</p>
+                    <button type="button" class="w-fit font-label text-label-md text-on-primary-soft hover:underline cursor-pointer" data-design-text-token="label-md">Change icon</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: Personality -->
+            <div id="tab-personality" role="tabpanel" hidden class="tab-panel flex flex-col gap-gutter-lg max-w-3xl">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Communication tone</span>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                  <button type="button" class="tone-pill px-gutter-md py-gutter-sm rounded border border-primary bg-primary-soft text-on-primary-soft font-label text-label-md cursor-pointer">
+                    <span data-design-text-token="label-md">Professional</span>
+                  </button>
+                  <button type="button" class="tone-pill px-gutter-md py-gutter-sm rounded border border-border bg-surface-card text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">
+                    <span data-design-text-token="label-md">Friendly</span>
+                  </button>
+                  <button type="button" class="tone-pill px-gutter-md py-gutter-sm rounded border border-border bg-surface-card text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">
+                    <span data-design-text-token="label-md">Conversational</span>
+                  </button>
+                  <button type="button" class="tone-pill px-gutter-md py-gutter-sm rounded border border-border bg-surface-card text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">
+                    <span data-design-text-token="label-md">Formal</span>
+                  </button>
+                </div>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Custom instructions</span>
+                <textarea rows="4" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">Always answer concisely using verified Dermviya knowledge base documents. Never speculate on medical outcomes or unannounced shipping dates. Offer human escalation immediately if a customer mentions a damaged delivery.</textarea>
+              </label>
+            </div>
+
+            <!-- TAB 3: Knowledge -->
+            <div id="tab-knowledge" role="tabpanel" hidden class="tab-panel flex flex-col gap-gutter-lg max-w-3xl">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Connected Knowledge Sources</h4>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Select which indexed documents and URLs this agent can cite.</p>
+                </div>
+                <span class="font-label text-label-md text-on-primary-soft tabular-nums" data-design-text-token="label-md">3 of 4 enabled</span>
+              </div>
+
+              <div class="divide-y divide-border border border-border rounded-md bg-surface-card">
+                <label class="flex items-center justify-between p-gutter-lg cursor-pointer hover:bg-surface">
+                  <div class="flex items-center gap-gutter-md">
+                    <input type="checkbox" checked class="rounded border-border text-primary focus:ring-primary">
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Return_Policy_2026.pdf</p>
+                      <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">PDF · 42 chunks · Indexed 28m ago</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm" data-design-text-token="label-sm">Indexed</span>
+                </label>
+
+                <label class="flex items-center justify-between p-gutter-lg cursor-pointer hover:bg-surface">
+                  <div class="flex items-center gap-gutter-md">
+                    <input type="checkbox" checked class="rounded border-border text-primary focus:ring-primary">
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">International_Shipping_FAQ.docx</p>
+                      <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">DOCX · 68 chunks · Indexed 2d ago</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm" data-design-text-token="label-sm">Indexed</span>
+                </label>
+
+                <label class="flex items-center justify-between p-gutter-lg cursor-pointer hover:bg-surface">
+                  <div class="flex items-center gap-gutter-md">
+                    <input type="checkbox" checked class="rounded border-border text-primary focus:ring-primary">
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">https://help.dermviya.com/orders</p>
+                      <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Website URL · 19 pages · Indexed 5d ago</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm" data-design-text-token="label-sm">Indexed</span>
+                </label>
+
+                <label class="flex items-center justify-between p-gutter-lg cursor-pointer hover:bg-surface">
+                  <div class="flex items-center gap-gutter-md">
+                    <input type="checkbox" class="rounded border-border text-primary focus:ring-primary">
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Internal_API_Webhook_Spec.txt</p>
+                      <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">TXT · 115 chunks · Assigned to Alex</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral-subtle text-on-neutral-subtle font-label text-label-sm" data-design-text-token="label-sm">Available</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- TAB 4: Behaviour -->
+            <div id="tab-behaviour" role="tabpanel" hidden class="tab-panel grid grid-cols-1 md:grid-cols-2 gap-gutter-xl max-w-4xl">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Maximum response length</span>
+                <select class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  <option>Short (1–2 sentences)</option>
+                  <option selected>Balanced (2–4 sentences)</option>
+                  <option>Detailed (comprehensive steps)</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Answer language</span>
+                <select class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  <option selected>Auto-detect customer language</option>
+                  <option>English (UK)</option>
+                  <option>English (US)</option>
+                  <option>French</option>
+                  <option>German</option>
+                </select>
+              </label>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Confidence threshold</span>
+                  <span id="confidence-val" class="font-label text-label-md text-on-primary-soft tabular-nums" data-design-text-token="label-md">80%</span>
+                </div>
+                <input id="confidence-slider" type="range" min="50" max="95" value="80" class="w-full accent-primary cursor-pointer">
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Replies below this retrieval score trigger fallback or human handover.</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-gutter-md p-gutter-lg rounded border border-border bg-surface">
+                <div>
+                  <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Cite knowledge sources</p>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Display source document chips beneath AI answers.</p>
+                </div>
+                <input type="checkbox" checked class="mt-1 rounded border-border text-primary focus:ring-primary cursor-pointer">
+              </div>
+
+              <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Out-of-scope response</span>
+                <textarea rows="2" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">I don&#39;t have enough verified information to answer that accurately. Would you like me to connect you with a human support specialist?</textarea>
+              </label>
+            </div>
+
+            <!-- TAB 5: Escalation -->
+            <div id="tab-escalation" role="tabpanel" hidden class="tab-panel flex flex-col gap-gutter-lg max-w-3xl">
+              <div class="flex items-center justify-between p-gutter-lg rounded border border-border bg-surface">
+                <div>
+                  <h4 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Enable human handover</h4>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Automatically route unresolved conversations to the Human Handover queue.</p>
+                </div>
+                <input type="checkbox" checked class="rounded border-border text-primary focus:ring-primary w-5 h-5 cursor-pointer">
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Escalation conditions</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <label class="flex items-center gap-gutter-sm p-gutter-md rounded border border-border bg-surface-card cursor-pointer">
+                    <input type="checkbox" checked class="rounded border-border text-primary focus:ring-primary">
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Low AI confidence score</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm p-gutter-md rounded border border-border bg-surface-card cursor-pointer">
+                    <input type="checkbox" checked class="rounded border-border text-primary focus:ring-primary">
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Customer requests human</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm p-gutter-md rounded border border-border bg-surface-card cursor-pointer">
+                    <input type="checkbox" checked class="rounded border-border text-primary focus:ring-primary">
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Sensitive billing or refund</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm p-gutter-md rounded border border-border bg-surface-card cursor-pointer">
+                    <input type="checkbox" class="rounded border-border text-primary focus:ring-primary">
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">2+ repeated follow-up questions</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Escalation message</span>
+                  <input type="text" value="Connecting you with our support team now." class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Fallback support email</span>
+                  <input type="email" value="support@dermviya.com" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+              </div>
+            </div>
+
+            <!-- TAB 6: Testing Sandbox -->
+            <div id="tab-testing" role="tabpanel" hidden class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+              <div class="lg:col-span-8 border border-border rounded-md bg-surface flex flex-col">
+                <div class="px-gutter-lg py-gutter-md bg-surface-card border-b border-border flex items-center justify-between rounded-t-md">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Live Agent Sandbox</span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm" data-design-text-token="label-sm">Draft Preview</span>
+                </div>
+
+                <div id="sandbox-messages" class="p-gutter-lg flex flex-col gap-gutter-md min-h-[220px]">
+                  <div class="flex items-start gap-gutter-sm max-w-lg">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary text-on-primary shrink-0">
+                      <i data-lucide="sparkles" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    </span>
+                    <div class="bg-surface-card border border-border rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                      <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Hi! I&#39;m Nova, your AI assistant. Ask me a question to test my knowledge retrieval and citation behaviour.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <form id="sandbox-form" class="p-gutter-md bg-surface-card border-t border-border rounded-b-md flex items-center gap-gutter-sm">
+                  <input id="sandbox-input" type="text" placeholder="Ask a test question (e.g. What is your return policy?)" class="flex-1 px-gutter-md py-gutter-sm rounded bg-surface border border-border text-on-surface font-body text-body-sm focus:bg-surface-card focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  <button type="submit" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change cursor-pointer">
+                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Send</span>
+                  </button>
+                </form>
+              </div>
+
+              <div class="lg:col-span-4 bg-surface border border-border rounded-md p-gutter-lg flex flex-col gap-gutter-md h-fit">
+                <h4 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Retrieval Diagnostics</h4>
+                <dl class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <dt class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Confidence score</dt>
+                    <dd class="font-label text-label-md text-on-success-soft tabular-nums" data-design-text-token="label-md">94.2%</dd>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <dt class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Latency</dt>
+                    <dd class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">1.4s</dd>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <dt class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Handover triggered</dt>
+                    <dd class="font-label text-label-md text-on-surface" data-design-text-token="label-md">No</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      // Configuration Tabs
+      var tabs = document.querySelectorAll('.config-tab');
+      var panels = document.querySelectorAll('.tab-panel');
+      function activateTab(tabName) {
+        tabs.forEach(function (t) {
+          var isMatch = t.getAttribute('data-tab') === tabName;
+          t.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          if (isMatch) {
+            t.classList.add('border-primary', 'text-on-primary-soft');
+            t.classList.remove('border-transparent', 'text-on-surface-muted');
+          } else {
+            t.classList.remove('border-primary', 'text-on-primary-soft');
+            t.classList.add('border-transparent', 'text-on-surface-muted');
+          }
+        });
+        panels.forEach(function (p) {
+          if (p.id === 'tab-' + tabName) {
+            p.removeAttribute('hidden');
+          } else {
+            p.setAttribute('hidden', '');
+          }
+        });
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          activateTab(t.getAttribute('data-tab'));
+        });
+      });
+
+      // Agent Card Edit / Test Actions
+      var agentBtns = document.querySelectorAll('.agent-action-btn');
+      var titleEl = document.getElementById('config-agent-title');
+      var roleEl = document.getElementById('config-agent-role');
+      var nameInput = document.getElementById('input-agent-name');
+      agentBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var agent = btn.getAttribute('data-agent');
+          var role = btn.getAttribute('data-role');
+          var action = btn.getAttribute('data-action');
+          if (titleEl) titleEl.textContent = 'Configure ' + agent;
+          if (roleEl) roleEl.textContent = role;
+          if (nameInput) nameInput.value = agent;
+          activateTab(action === 'test' ? 'testing' : 'general');
+        });
+      });
+
+      // Confidence Slider
+      var slider = document.getElementById('confidence-slider');
+      var valEl = document.getElementById('confidence-val');
+      if (slider && valEl) {
+        slider.addEventListener('input', function () {
+          valEl.textContent = slider.value + '%';
+        });
+      }
+
+      // Tone Pills
+      var tonePills = document.querySelectorAll('.tone-pill');
+      tonePills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          tonePills.forEach(function (p) {
+            p.classList.remove('border-primary', 'bg-primary-soft', 'text-on-primary-soft');
+            p.classList.add('border-border', 'bg-surface-card', 'text-on-surface-muted');
+          });
+          pill.classList.add('border-primary', 'bg-primary-soft', 'text-on-primary-soft');
+          pill.classList.remove('border-border', 'bg-surface-card', 'text-on-surface-muted');
+        });
+      });
+
+      // Sandbox Test Form
+      var sandboxForm = document.getElementById('sandbox-form');
+      var sandboxInput = document.getElementById('sandbox-input');
+      var sandboxMessages = document.getElementById('sandbox-messages');
+      if (sandboxForm && sandboxInput && sandboxMessages) {
+        sandboxForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var text = sandboxInput.value.trim();
+          if (!text) return;
+          var userMsg = document.createElement('div');
+          userMsg.className = 'self-end bg-primary text-on-primary rounded-md px-gutter-md py-gutter-sm max-w-md font-body text-body-md';
+          userMsg.textContent = text;
+          sandboxMessages.appendChild(userMsg);
+          sandboxInput.value = '';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

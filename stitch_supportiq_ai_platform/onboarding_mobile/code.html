@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workspace Onboarding (Mobile) — SupportIQ AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#5046E5',
+        'primary-soft': '#F1F0FF',
+        'on-primary-soft': '#321ED2',
+        'surface': '#F8FAFC',
+        'on-surface': '#111827',
+        'surface-card': '#FFFFFF',
+        'on-surface-muted': '#64748B',
+        'border': '#E5E7EB',
+        'neutral-subtle': '#F1F5F9',
+        'on-neutral-subtle': '#334155',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-soft': '#DCFCE7',
+        'on-success-soft': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#111827',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'danger': '#EF4444',
+        'on-danger': '#1C1C1C',
+        'danger-soft': '#FEE2E2',
+        'on-danger-soft': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Onboarding Header -->
+    <header class="h-14 bg-surface-card border-b border-border px-gutter-lg flex items-center justify-between gap-gutter-sm sticky top-0 z-20">
+      <a href="../landing-page-mobile/LandingPageMobile.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded shrink-0">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-primary text-on-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"></path>
+          </svg>
+        </span>
+        <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">SupportIQ AI</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <span id="step-counter-pill" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Step 1 of 4</span>
+        <a href="../main-dashboard-mobile/MainDashboardMobile.html" class="font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors" data-design-text-token="label-sm">Skip</a>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 w-full px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- 4-Step Progress Stepper -->
+      <nav aria-label="Onboarding steps" class="bg-surface-card border border-border rounded-md p-gutter-sm shadow-sm">
+        <ol class="grid grid-cols-2 gap-gutter-xs">
+          <li>
+            <button type="button" data-step="1" class="step-nav-btn w-full flex items-center gap-gutter-xs p-gutter-xs rounded bg-primary-soft text-on-primary-soft text-left cursor-pointer transition-colors">
+              <span class="step-num inline-flex items-center justify-center w-5 h-5 rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0 tabular-nums" data-design-text-token="label-sm">1</span>
+              <span class="font-label text-label-sm truncate" data-design-text-token="label-sm">Workspace</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-step="2" class="step-nav-btn w-full flex items-center gap-gutter-xs p-gutter-xs rounded text-on-surface-muted hover:bg-neutral-subtle text-left cursor-pointer transition-colors">
+              <span class="step-num inline-flex items-center justify-center w-5 h-5 rounded-full bg-neutral-subtle text-on-neutral-subtle font-label text-label-sm shrink-0 tabular-nums" data-design-text-token="label-sm">2</span>
+              <span class="font-label text-label-sm truncate" data-design-text-token="label-sm">Knowledge</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-step="3" class="step-nav-btn w-full flex items-center gap-gutter-xs p-gutter-xs rounded text-on-surface-muted hover:bg-neutral-subtle text-left cursor-pointer transition-colors">
+              <span class="step-num inline-flex items-center justify-center w-5 h-5 rounded-full bg-neutral-subtle text-on-neutral-subtle font-label text-label-sm shrink-0 tabular-nums" data-design-text-token="label-sm">3</span>
+              <span class="font-label text-label-sm truncate" data-design-text-token="label-sm">AI Agent</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-step="4" class="step-nav-btn w-full flex items-center gap-gutter-xs p-gutter-xs rounded text-on-surface-muted hover:bg-neutral-subtle text-left cursor-pointer transition-colors">
+              <span class="step-num inline-flex items-center justify-center w-5 h-5 rounded-full bg-neutral-subtle text-on-neutral-subtle font-label text-label-sm shrink-0 tabular-nums" data-design-text-token="label-sm">4</span>
+              <span class="font-label text-label-sm truncate" data-design-text-token="label-sm">Test &amp; Launch</span>
+            </button>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- STEP 1: Workspace & Industry -->
+      <article id="step-panel-1" class="step-panel bg-surface-card border border-border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Set up your workspace</h1>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Tell us about your business so SupportIQ AI can tailor your first support agent.</p>
+        </header>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="ob-ws-name" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Company / Workspace Name</label>
+            <input id="ob-ws-name" type="text" value="Dermviya" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="ob-ws-url" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Website URL</label>
+            <input id="ob-ws-url" type="url" value="https://dermviya.com" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Industry</span>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <button type="button" class="industry-chip px-gutter-md py-1.5 rounded-full bg-primary-soft text-on-primary-soft border border-primary font-label text-label-sm cursor-pointer shrink-0" data-design-text-token="label-sm">E-commerce</button>
+            <button type="button" class="industry-chip px-gutter-md py-1.5 rounded-full bg-surface border border-border text-on-surface hover:border-primary font-label text-label-sm cursor-pointer shrink-0" data-design-text-token="label-sm">SaaS</button>
+            <button type="button" class="industry-chip px-gutter-md py-1.5 rounded-full bg-surface border border-border text-on-surface hover:border-primary font-label text-label-sm cursor-pointer shrink-0" data-design-text-token="label-sm">Healthcare Admin</button>
+            <button type="button" class="industry-chip px-gutter-md py-1.5 rounded-full bg-surface border border-border text-on-surface hover:border-primary font-label text-label-sm cursor-pointer shrink-0" data-design-text-token="label-sm">Education</button>
+            <button type="button" class="industry-chip px-gutter-md py-1.5 rounded-full bg-surface border border-border text-on-surface hover:border-primary font-label text-label-sm cursor-pointer shrink-0" data-design-text-token="label-sm">Digital Agency</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end pt-gutter-md border-t border-border">
+          <button type="button" data-next-step="2" class="next-step-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors cursor-pointer shrink-0" data-design-text-token="label-lg">
+            <span>Continue</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+      </article>
+
+      <!-- STEP 2: Knowledge Source -->
+      <article id="step-panel-2" class="step-panel hidden bg-surface-card border border-border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Add your knowledge base</h2>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Crawl your website help centre or upload policy documents to ground AI answers.</p>
+        </header>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="ob-crawl-url" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Help Centre or Website URL</label>
+          <div class="flex flex-col gap-gutter-xs">
+            <input id="ob-crawl-url" type="url" value="https://dermviya.com/help" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center justify-between px-gutter-md py-gutter-xs rounded bg-primary-soft text-on-primary-soft">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Crawl ready</span>
+              <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">42 pages found</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-gutter-lg rounded-md border-2 border-dashed border-border bg-surface flex flex-col items-center text-center gap-gutter-xs">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-soft text-on-primary-soft">
+            <i data-lucide="upload-cloud" class="w-4 h-4" aria-hidden="true"></i>
+          </span>
+          <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Upload PDFs, FAQs, or Return Policies</p>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">PDF, DOCX, TXT, or Markdown up to 25 MB</p>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-md border-t border-border">
+          <button type="button" data-prev-step="1" class="prev-step-btn px-gutter-lg py-gutter-sm rounded bg-surface-card border border-border text-on-surface hover:bg-neutral-subtle font-label text-label-md cursor-pointer shrink-0" data-design-text-token="label-md">Back</button>
+          <button type="button" data-next-step="3" class="next-step-btn flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors cursor-pointer shrink-0" data-design-text-token="label-lg">
+            <span>Continue</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+      </article>
+
+      <!-- STEP 3: Configure AI Agent -->
+      <article id="step-panel-3" class="step-panel hidden bg-surface-card border border-border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Configure your first AI agent</h2>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Choose a name, tone of voice, and escalation threshold.</p>
+        </header>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="ob-agent-name" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Agent Name</label>
+          <input id="ob-agent-name" type="text" value="Nova" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Tone of Voice</span>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <button type="button" class="tone-chip px-gutter-md py-1.5 rounded-full bg-primary-soft text-on-primary-soft border border-primary font-label text-label-sm cursor-pointer shrink-0" data-design-text-token="label-sm">Professional &amp; Warm</button>
+            <button type="button" class="tone-chip px-gutter-md py-1.5 rounded-full bg-surface border border-border text-on-surface hover:border-primary font-label text-label-sm cursor-pointer shrink-0" data-design-text-token="label-sm">Concise &amp; Direct</button>
+            <button type="button" class="tone-chip px-gutter-md py-1.5 rounded-full bg-surface border border-border text-on-surface hover:border-primary font-label text-label-sm cursor-pointer shrink-0" data-design-text-token="label-sm">Friendly &amp; Casual</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-md border-t border-border">
+          <button type="button" data-prev-step="2" class="prev-step-btn px-gutter-lg py-gutter-sm rounded bg-surface-card border border-border text-on-surface hover:bg-neutral-subtle font-label text-label-md cursor-pointer shrink-0" data-design-text-token="label-md">Back</button>
+          <button type="button" data-next-step="4" class="next-step-btn flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors cursor-pointer shrink-0" data-design-text-token="label-lg">
+            <span>Continue</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+      </article>
+
+      <!-- STEP 4: Test & Launch -->
+      <article id="step-panel-4" class="step-panel hidden bg-surface-card border border-border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Ready to launch</h2>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Nova is trained on 42 help pages. Verify a sample answer or launch your dashboard.</p>
+        </header>
+
+        <div class="p-gutter-md rounded bg-surface border border-border flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sample Verification</span>
+          <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">&#34;What is Dermviya&#39;s 30-day return policy?&#34;</p>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Nova: &#34;We offer hassle-free 30-day returns on unopened and gently used products with prepaid shipping labels.&#34;</p>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-success-soft text-on-success-soft font-label text-label-sm w-fit" data-design-text-token="label-sm">Verified · Return Policy</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-md border-t border-border">
+          <button type="button" data-prev-step="3" class="prev-step-btn px-gutter-lg py-gutter-sm rounded bg-surface-card border border-border text-on-surface hover:bg-neutral-subtle font-label text-label-md cursor-pointer shrink-0" data-design-text-token="label-md">Back</button>
+          <a id="launch-ws-btn" href="../main-dashboard-mobile/MainDashboardMobile.html" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors cursor-pointer shrink-0" data-design-text-token="label-lg">
+            <i data-lucide="rocket" class="w-4 h-4" aria-hidden="true"></i>
+            <span id="launch-ws-label">Launch Workspace</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Live Setup Summary Card -->
+      <aside aria-label="Setup summary">
+        <article class="bg-surface-card border border-border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between border-b border-border pb-gutter-sm">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Setup Summary</h3>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Updates as you configure</p>
+            </div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm shrink-0" data-design-text-token="label-sm">14-day trial</span>
+          </header>
+
+          <dl class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <dt class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Workspace</dt>
+              <dd id="summary-ws-name" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Dermviya</dd>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <dt class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Industry</dt>
+              <dd id="summary-industry" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">E-commerce</dd>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <dt class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Knowledge Indexed</dt>
+              <dd class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">42 help pages</dd>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <dt class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Primary AI Agent</dt>
+              <dd id="summary-agent" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Nova</dd>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <dt class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Tone</dt>
+              <dd id="summary-tone" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Professional &amp; Warm</dd>
+            </div>
+          </dl>
+
+          <div class="p-gutter-sm rounded bg-surface border border-border flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Setup Progress</span>
+              <span id="summary-progress-pct" class="font-label text-label-sm text-on-primary-soft tabular-nums" data-design-text-token="label-sm">25%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-neutral-subtle overflow-hidden">
+              <div id="summary-progress-bar" class="h-full bg-primary rounded-full transition-all duration-state-change" style="width: 25%"></div>
+            </div>
+          </div>
+        </article>
+      </aside>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var panels = document.querySelectorAll('.step-panel');
+      var navBtns = document.querySelectorAll('.step-nav-btn');
+      var counterPill = document.getElementById('step-counter-pill');
+      var progressPct = document.getElementById('summary-progress-pct');
+      var progressBar = document.getElementById('summary-progress-bar');
+
+      var wsNameInput = document.getElementById('ob-ws-name');
+      var agentNameInput = document.getElementById('ob-agent-name');
+      var summaryWsName = document.getElementById('summary-ws-name');
+      var summaryIndustry = document.getElementById('summary-industry');
+      var summaryAgent = document.getElementById('summary-agent');
+      var summaryTone = document.getElementById('summary-tone');
+
+      function setStep(step) {
+        var stepNum = Number(step);
+        panels.forEach(function (panel, idx) {
+          if (idx + 1 === stepNum) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+
+        navBtns.forEach(function (btn) {
+          var bStep = Number(btn.getAttribute('data-step'));
+          var numBadge = btn.querySelector('.step-num');
+          if (bStep === stepNum) {
+            btn.className = 'step-nav-btn w-full flex items-center gap-gutter-xs p-gutter-xs rounded bg-primary-soft text-on-primary-soft text-left cursor-pointer transition-colors';
+            numBadge.className = 'step-num inline-flex items-center justify-center w-5 h-5 rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0 tabular-nums';
+          } else if (bStep < stepNum) {
+            btn.className = 'step-nav-btn w-full flex items-center gap-gutter-xs p-gutter-xs rounded bg-success-soft text-on-success-soft text-left cursor-pointer transition-colors';
+            numBadge.className = 'step-num inline-flex items-center justify-center w-5 h-5 rounded-full bg-success text-on-primary font-label text-label-sm shrink-0 tabular-nums';
+          } else {
+            btn.className = 'step-nav-btn w-full flex items-center gap-gutter-xs p-gutter-xs rounded text-on-surface-muted hover:bg-neutral-subtle text-left cursor-pointer transition-colors';
+            numBadge.className = 'step-num inline-flex items-center justify-center w-5 h-5 rounded-full bg-neutral-subtle text-on-neutral-subtle font-label text-label-sm shrink-0 tabular-nums';
+          }
+        });
+
+        var pct = stepNum * 25;
+        counterPill.textContent = 'Step ' + stepNum + ' of 4';
+        progressPct.textContent = pct + '%';
+        progressBar.style.width = pct + '%';
+      }
+
+      navBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setStep(btn.getAttribute('data-step'));
+        });
+      });
+
+      document.querySelectorAll('.next-step-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setStep(btn.getAttribute('data-next-step'));
+        });
+      });
+
+      document.querySelectorAll('.prev-step-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setStep(btn.getAttribute('data-prev-step'));
+        });
+      });
+
+      wsNameInput.addEventListener('input', function () {
+        summaryWsName.textContent = wsNameInput.value.trim() || 'Dermviya';
+      });
+
+      agentNameInput.addEventListener('input', function () {
+        summaryAgent.textContent = agentNameInput.value.trim() || 'Nova';
+      });
+
+      document.querySelectorAll('.industry-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.querySelectorAll('.industry-chip').forEach(function (c) {
+            c.className = 'industry-chip px-gutter-md py-1.5 rounded-full bg-surface border border-border text-on-surface hover:border-primary font-label text-label-sm cursor-pointer shrink-0';
+          });
+          chip.className = 'industry-chip px-gutter-md py-1.5 rounded-full bg-primary-soft text-on-primary-soft border border-primary font-label text-label-sm cursor-pointer shrink-0';
+          summaryIndustry.textContent = chip.textContent.trim();
+        });
+      });
+
+      document.querySelectorAll('.tone-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.querySelectorAll('.tone-chip').forEach(function (c) {
+            c.className = 'tone-chip px-gutter-md py-1.5 rounded-full bg-surface border border-border text-on-surface hover:border-primary font-label text-label-sm cursor-pointer shrink-0';
+          });
+          chip.className = 'tone-chip px-gutter-md py-1.5 rounded-full bg-primary-soft text-on-primary-soft border border-primary font-label text-label-sm cursor-pointer shrink-0';
+          summaryTone.textContent = chip.textContent.trim();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

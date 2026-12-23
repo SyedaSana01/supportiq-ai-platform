@@ -1,0 +1,432 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dermviya Help Centre — Powered by SupportIQ AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#5046E5',
+        'primary-soft': '#F1F0FF',
+        'on-primary-soft': '#321ED2',
+        'surface': '#F8FAFC',
+        'on-surface': '#111827',
+        'surface-card': '#FFFFFF',
+        'on-surface-muted': '#64748B',
+        'border': '#E5E7EB',
+        'neutral-subtle': '#F1F5F9',
+        'on-neutral-subtle': '#334155',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-soft': '#DCFCE7',
+        'on-success-soft': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#111827',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'danger': '#EF4444',
+        'on-danger': '#1C1C1C',
+        'danger-soft': '#FEE2E2',
+        'on-danger-soft': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Public Help Centre Header -->
+    <header class="h-16 bg-surface-card border-b border-border px-gutter-lg lg:px-gutter-2xl flex items-center justify-between gap-gutter-lg sticky top-0 z-20">
+      <div class="flex items-center gap-gutter-md">
+        <a href="#" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-on-surface text-surface-card font-headline text-title-md" data-design-text-token="title-md">D</span>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Dermviya</span>
+        </a>
+        <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral-subtle text-on-neutral-subtle font-label text-label-sm" data-design-text-token="label-sm">Help Centre</span>
+      </div>
+
+      <nav aria-label="Help centre navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#" class="font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors" data-design-text-token="label-md">Orders &amp; Shipping</a>
+        <a href="../help-centre-article/HelpCentreArticle.html" class="font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors" data-design-text-token="label-md">Returns &amp; Refunds</a>
+        <a href="#" class="font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors" data-design-text-token="label-md">Skincare Guide</a>
+        <a href="#" class="font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors" data-design-text-token="label-md">Account</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="open-chat-header-btn" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors cursor-pointer shrink-0">
+          <i data-lucide="message-square" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Ask Support</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Public Help Content + Docked Customer Chat -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg lg:px-gutter-2xl py-gutter-2xl flex flex-col gap-gutter-2xl">
+
+      <!-- Help Centre Hero -->
+      <section class="bg-surface-card border border-border rounded-md p-gutter-xl lg:p-gutter-2xl shadow-sm flex flex-col items-center text-center gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs max-w-xl">
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface" data-design-text-token="display-lg">How can we help you today?</h1>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+            Search our help articles or chat with Nova, our AI support assistant, for instant answers about your Dermviya order.
+          </p>
+        </div>
+
+        <form id="hero-search-form" class="w-full max-w-lg flex items-center gap-gutter-sm">
+          <label class="relative flex-1 flex items-center">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search help articles</span>
+            <span aria-hidden="true" class="absolute left-3.5 text-on-surface-muted pointer-events-none">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </span>
+            <input id="hero-search-input" type="search" placeholder="Search orders, returns, shipping times..." class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-surface border border-border text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:bg-surface-card focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors">
+          </label>
+          <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors cursor-pointer shrink-0" data-design-text-token="label-lg">Search</button>
+        </form>
+      </section>
+
+      <!-- Quick Help Categories + Active Chat Showcase -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left: Help Categories & Popular Articles -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Popular Topics</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <button type="button" data-topic="Where is my order #DRM-48291?" class="topic-trigger text-left bg-surface-card border border-border rounded-md p-gutter-lg shadow-sm hover:border-primary transition-colors flex flex-col gap-gutter-sm cursor-pointer">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary-soft text-on-primary-soft">
+                <i data-lucide="package" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Order Tracking</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Check live courier status and estimated delivery dates.</span>
+            </button>
+
+            <button type="button" data-topic="What is your 30-day return policy?" class="topic-trigger text-left bg-surface-card border border-border rounded-md p-gutter-lg shadow-sm hover:border-primary transition-colors flex flex-col gap-gutter-sm cursor-pointer">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary-soft text-on-primary-soft">
+                <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Returns &amp; Refunds</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Start a 30-day return or check refund timelines.</span>
+            </button>
+
+            <button type="button" data-topic="How do I pause my skincare subscription?" class="topic-trigger text-left bg-surface-card border border-border rounded-md p-gutter-lg shadow-sm hover:border-primary transition-colors flex flex-col gap-gutter-sm cursor-pointer">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary-soft text-on-primary-soft">
+                <i data-lucide="calendar" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Subscriptions</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Skip, pause, or update your recurring delivery cadence.</span>
+            </button>
+
+            <button type="button" data-topic="Is the Hydration Serum safe for sensitive skin?" class="topic-trigger text-left bg-surface-card border border-border rounded-md p-gutter-lg shadow-sm hover:border-primary transition-colors flex flex-col gap-gutter-sm cursor-pointer">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary-soft text-on-primary-soft">
+                <i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Product Safety</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Ingredients, patch testing, and dermatologist FAQs.</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Public Customer Chat Interface Widget -->
+        <div class="lg:col-span-6 flex flex-col items-stretch lg:items-end">
+          <div id="customer-chat-widget" class="w-full max-w-[440px] bg-surface-card border border-border rounded-md shadow-md overflow-hidden flex flex-col">
+
+            <!-- Widget Header -->
+            <header class="px-gutter-lg py-gutter-md bg-primary text-on-primary flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-card/20 text-on-primary shrink-0">
+                  <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="font-label text-label-lg text-on-primary truncate" data-design-text-token="label-lg">Dermviya Support</p>
+                  <p id="chat-agent-subtitle" class="font-body text-body-sm text-on-primary truncate" data-design-text-token="body-sm">Nova · AI Assistant · Instant replies</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button id="reset-chat-btn" type="button" aria-label="Restart conversation" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-primary hover:bg-surface-card/15 transition-colors cursor-pointer">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+            </header>
+
+            <!-- Conversation Feed -->
+            <div id="chat-feed" class="p-gutter-lg bg-surface flex flex-col gap-gutter-md min-h-[360px] max-h-[420px] overflow-y-auto">
+
+              <!-- AI Welcome Message -->
+              <div class="flex flex-col gap-1 items-start max-w-[88%]">
+                <div class="px-gutter-md py-gutter-sm rounded-md bg-surface-card border border-border text-on-surface shadow-sm">
+                  <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                    Hi! I&#39;m Nova, Dermviya&#39;s AI support assistant. Ask me about your order, returns, or product ingredients.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Customer Message -->
+              <div class="flex justify-end">
+                <div class="px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary max-w-[85%]">
+                  <p class="font-body text-body-sm text-on-primary" data-design-text-token="body-sm">
+                    Hi, I ordered the Hydration Serum 3 days ago (#DRM-48291) — when will it arrive?
+                  </p>
+                </div>
+              </div>
+
+              <!-- AI Structured Answer + Citation + Feedback -->
+              <div class="flex flex-col gap-gutter-xs items-start max-w-[92%]">
+                <div class="px-gutter-md py-gutter-md rounded-md bg-surface-card border border-border text-on-surface shadow-sm flex flex-col gap-gutter-sm">
+                  <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                    Your order <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">#DRM-48291</span> is currently in transit with DHL Express and scheduled for delivery tomorrow, Dec 24.
+                  </p>
+
+                  <!-- Inline Order Status Card -->
+                  <div class="p-gutter-sm rounded bg-surface border border-border flex items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-success-soft text-on-success-soft shrink-0">
+                        <i data-lucide="truck" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      </span>
+                      <div>
+                        <p class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">In Transit · DHL Express</p>
+                        <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Est. Dec 24, 2:00–5:00 PM</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Source Citations & Feedback Row -->
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm w-full pt-0.5">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <a href="../help-centre-article/HelpCentreArticle.html" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary-soft text-on-primary-soft font-label text-label-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-design-text-token="label-sm">
+                      <i data-lucide="file-text" class="w-3 h-3" aria-hidden="true"></i>
+                      Shipping Policy · p. 1
+                    </a>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <button type="button" aria-label="Mark helpful" class="feedback-btn inline-flex items-center justify-center w-6 h-6 rounded bg-surface-card border border-border text-on-surface-muted hover:text-on-surface hover:bg-neutral-subtle cursor-pointer">
+                      <i data-lucide="thumbs-up" class="w-3 h-3" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" aria-label="Mark not helpful" class="feedback-btn inline-flex items-center justify-center w-6 h-6 rounded bg-surface-card border border-border text-on-surface-muted hover:text-on-surface hover:bg-neutral-subtle cursor-pointer">
+                      <i data-lucide="thumbs-down" class="w-3 h-3" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Action Chips -->
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <button type="button" class="quick-reply-btn px-2.5 py-1 rounded-full bg-surface-card border border-border text-on-surface hover:border-primary hover:text-primary font-label text-label-sm transition-colors cursor-pointer" data-design-text-token="label-sm">Track another order</button>
+                <button type="button" class="quick-reply-btn px-2.5 py-1 rounded-full bg-surface-card border border-border text-on-surface hover:border-primary hover:text-primary font-label text-label-sm transition-colors cursor-pointer" data-design-text-token="label-sm">Return policy</button>
+                <button id="handover-btn" type="button" class="px-2.5 py-1 rounded-full bg-surface-card border border-border text-on-surface hover:border-primary hover:text-primary font-label text-label-sm transition-colors cursor-pointer" data-design-text-token="label-sm">Speak to a human</button>
+              </div>
+
+            </div>
+
+            <!-- Composer & Powered-By Footer -->
+            <div class="bg-surface-card border-t border-border p-gutter-md flex flex-col gap-gutter-sm">
+              <form id="public-chat-form" class="flex items-center gap-gutter-sm">
+                <input id="public-chat-input" type="text" placeholder="Ask a question..." class="flex-1 px-gutter-md py-gutter-sm rounded bg-surface border border-border text-on-surface font-body text-body-sm placeholder:text-on-surface-muted focus:bg-surface-card focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <button type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors cursor-pointer shrink-0">
+                  <i data-lucide="send" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </form>
+              <div class="flex items-center justify-between text-on-surface-muted">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Powered by SupportIQ AI</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">End-to-end encrypted</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var feed = document.getElementById('chat-feed');
+      var form = document.getElementById('public-chat-form');
+      var input = document.getElementById('public-chat-input');
+      var subtitle = document.getElementById('chat-agent-subtitle');
+      var handoverBtn = document.getElementById('handover-btn');
+      var resetBtn = document.getElementById('reset-chat-btn');
+      var heroForm = document.getElementById('hero-search-form');
+      var heroInput = document.getElementById('hero-search-input');
+
+      function appendMessage(text, sender, citation) {
+        if (sender === 'user') {
+          var wrap = document.createElement('div');
+          wrap.className = 'flex justify-end';
+          var bubble = document.createElement('div');
+          bubble.className = 'px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary max-w-[85%] font-body text-body-sm';
+          bubble.textContent = text;
+          wrap.appendChild(bubble);
+          feed.appendChild(wrap);
+        } else if (sender === 'system') {
+          var sys = document.createElement('div');
+          sys.className = 'text-center py-1';
+          var pill = document.createElement('span');
+          pill.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-soft text-on-warning-soft font-label text-label-sm';
+          pill.textContent = text;
+          sys.appendChild(pill);
+          feed.appendChild(sys);
+        } else {
+          var aiWrap = document.createElement('div');
+          aiWrap.className = 'flex flex-col gap-1 items-start max-w-[88%]';
+          var aiBubble = document.createElement('div');
+          aiBubble.className = 'px-gutter-md py-gutter-sm rounded-md bg-surface-card border border-border text-on-surface shadow-sm font-body text-body-sm';
+          aiBubble.textContent = text;
+          aiWrap.appendChild(aiBubble);
+
+          if (citation) {
+            var cite = document.createElement('a');
+            cite.href = '../help-centre-article/HelpCentreArticle.html';
+            cite.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary-soft text-on-primary-soft font-label text-label-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+            cite.textContent = citation;
+            aiWrap.appendChild(cite);
+          }
+          feed.appendChild(aiWrap);
+        }
+        feed.scrollTop = feed.scrollHeight;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var text = input.value.trim();
+        if (!text) return;
+        appendMessage(text, 'user');
+        input.value = '';
+        setTimeout(function () {
+          appendMessage('Thanks for asking! Based on our Dermviya Help Centre, you can manage orders, returns, and subscriptions directly from your account portal.', 'ai', 'Help Centre · Verified');
+        }, 350);
+      });
+
+      document.querySelectorAll('.quick-reply-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var q = btn.textContent;
+          appendMessage(q, 'user');
+          setTimeout(function () {
+            if (q.toLowerCase().indexOf('return') !== -1) {
+              appendMessage('We offer hassle-free 30-day returns on all unopened and gently used Dermviya products. Refunds are processed within 3–5 business days.', 'ai', 'Return Policy · p. 2');
+            } else {
+              appendMessage('Please share your order number (e.g. #DRM-12345) and I will pull up the latest courier update for you.', 'ai', 'Order Tracking Guide');
+            }
+          }, 300);
+        });
+      });
+
+      document.querySelectorAll('.topic-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var q = btn.getAttribute('data-topic');
+          appendMessage(q, 'user');
+          setTimeout(function () {
+            appendMessage('Here is the verified answer from our Dermviya Knowledge Base for "' + q + '". Let me know if you need a specialist!', 'ai', 'Help Centre · Verified');
+          }, 300);
+        });
+      });
+
+      if (heroForm) {
+        heroForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var q = heroInput.value.trim();
+          if (!q) return;
+          appendMessage(q, 'user');
+          heroInput.value = '';
+          setTimeout(function () {
+            appendMessage('I found relevant details in our Help Centre for "' + q + '". Would you like me to walk you through the steps?', 'ai', 'Help Centre · Verified');
+          }, 300);
+        });
+      }
+
+      if (handoverBtn) {
+        handoverBtn.addEventListener('click', function () {
+          appendMessage('Speak to a human', 'user');
+          appendMessage('Connecting you to a Dermviya specialist…', 'system');
+          subtitle.textContent = 'Sarah Jenkins · Support Specialist';
+          setTimeout(function () {
+            appendMessage('Hi there! Sarah here from Dermviya Support. I have your order #DRM-48291 in front of me — how can I help?', 'ai');
+          }, 450);
+        });
+      }
+
+      document.querySelectorAll('.feedback-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.classList.add('bg-primary-soft', 'text-on-primary-soft', 'border-primary');
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          subtitle.textContent = 'Nova · AI Assistant · Instant replies';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

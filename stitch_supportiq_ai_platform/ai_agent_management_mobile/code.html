@@ -1,0 +1,381 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agent Management (Mobile) — SupportIQ AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#5046E5',
+        'primary-soft': '#F1F0FF',
+        'on-primary-soft': '#321ED2',
+        'surface': '#F8FAFC',
+        'on-surface': '#111827',
+        'surface-card': '#FFFFFF',
+        'on-surface-muted': '#64748B',
+        'border': '#E5E7EB',
+        'neutral-subtle': '#F1F5F9',
+        'on-neutral-subtle': '#334155',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-soft': '#DCFCE7',
+        'on-success-soft': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#111827',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'danger': '#EF4444',
+        'on-danger': '#1C1C1C',
+        'danger-soft': '#FEE2E2',
+        'on-danger-soft': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Top App Bar -->
+    <header class="h-14 px-gutter-lg bg-surface-card border-b border-border flex items-center justify-between gap-gutter-sm sticky top-0 z-20">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../main-dashboard-mobile/MainDashboardMobile.html" aria-label="Back to Overview" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-muted hover:text-on-surface hover:bg-neutral-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors shrink-0">
+          <i data-lucide="chevron-left" class="w-5 h-5" aria-hidden="true"></i>
+        </a>
+        <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">AI Agents</h1>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button id="new-agent-btn" type="button" class="inline-flex items-center gap-1 px-gutter-md py-1.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-sm cursor-pointer shrink-0" data-design-text-token="label-sm">
+          <i data-lucide="plus" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>New</span>
+        </button>
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-md shrink-0" data-design-text-token="label-md">SJ</span>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 flex flex-col gap-gutter-md pb-gutter-lg">
+
+      <!-- Status & Demo Badge -->
+      <section class="px-gutter-lg pt-gutter-md flex items-center justify-between gap-gutter-sm flex-wrap">
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+          <i data-lucide="bot" class="w-3 h-3" aria-hidden="true"></i>
+          3 active agents
+        </span>
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-neutral-subtle text-on-neutral-subtle font-label text-label-sm" data-design-text-token="label-sm">
+          <i data-lucide="info" class="w-3 h-3" aria-hidden="true"></i>
+          Sample demonstration data
+        </span>
+      </section>
+
+      <!-- Agent Cards Stack -->
+      <section aria-label="Configured AI Agents" class="px-gutter-lg flex flex-col gap-gutter-sm">
+
+        <!-- Nova -->
+        <article class="agent-card bg-surface-card border border-primary rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm" data-agent-card="Nova">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary-soft text-on-primary-soft shrink-0">
+                <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+              <div class="min-w-0">
+                <h2 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Nova</h2>
+                <p class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">General Customer Support</p>
+              </div>
+            </div>
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+          </header>
+
+          <dl class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-border">
+            <div>
+              <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Handled</dt>
+              <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">1,284</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sources</dt>
+              <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">14 docs</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Active</dt>
+              <dd class="font-body text-body-sm text-on-surface tabular-nums mt-0.5" data-design-text-token="body-sm">2m ago</dd>
+            </div>
+          </dl>
+
+          <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-border">
+            <button type="button" data-agent="Nova" class="edit-agent-btn flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-1.5 rounded bg-surface-card border border-border text-on-surface hover:bg-neutral-subtle font-label text-label-md cursor-pointer shrink-0" data-design-text-token="label-md">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Configure</span>
+            </button>
+            <a href="../ai-agent-playground/AIAgentPlayground.html?agent=Nova" class="flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-1.5 rounded bg-primary-soft text-on-primary-soft hover:bg-border font-label text-label-md shrink-0" data-design-text-token="label-md">
+              <i data-lucide="play" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Test</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Ava -->
+        <article class="agent-card bg-surface-card border border-border rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm" data-agent-card="Ava">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-success-soft text-on-success-soft shrink-0">
+                <i data-lucide="shopping-bag" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+              <div class="min-w-0">
+                <h2 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Ava</h2>
+                <p class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">E-commerce Support</p>
+              </div>
+            </div>
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+          </header>
+
+          <dl class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-border">
+            <div>
+              <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Handled</dt>
+              <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">846</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sources</dt>
+              <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">9 docs</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Active</dt>
+              <dd class="font-body text-body-sm text-on-surface tabular-nums mt-0.5" data-design-text-token="body-sm">11m ago</dd>
+            </div>
+          </dl>
+
+          <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-border">
+            <button type="button" data-agent="Ava" class="edit-agent-btn flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-1.5 rounded bg-surface-card border border-border text-on-surface hover:bg-neutral-subtle font-label text-label-md cursor-pointer shrink-0" data-design-text-token="label-md">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Configure</span>
+            </button>
+            <a href="../ai-agent-playground/AIAgentPlayground.html?agent=Ava" class="flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-1.5 rounded bg-primary-soft text-on-primary-soft hover:bg-border font-label text-label-md shrink-0" data-design-text-token="label-md">
+              <i data-lucide="play" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Test</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Alex -->
+        <article class="agent-card bg-surface-card border border-border rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm" data-agent-card="Alex">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-neutral-subtle text-on-neutral-subtle shrink-0">
+                <i data-lucide="terminal" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+              <div class="min-w-0">
+                <h2 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Alex</h2>
+                <p class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">Technical Support</p>
+              </div>
+            </div>
+            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+          </header>
+
+          <dl class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-border">
+            <div>
+              <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Handled</dt>
+              <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">356</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sources</dt>
+              <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">21 docs</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Active</dt>
+              <dd class="font-body text-body-sm text-on-surface tabular-nums mt-0.5" data-design-text-token="body-sm">38m ago</dd>
+            </div>
+          </dl>
+
+          <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-border">
+            <button type="button" data-agent="Alex" class="edit-agent-btn flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-1.5 rounded bg-surface-card border border-border text-on-surface hover:bg-neutral-subtle font-label text-label-md cursor-pointer shrink-0" data-design-text-token="label-md">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Configure</span>
+            </button>
+            <a href="../ai-agent-playground/AIAgentPlayground.html?agent=Alex" class="flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-1.5 rounded bg-primary-soft text-on-primary-soft hover:bg-border font-label text-label-md shrink-0" data-design-text-token="label-md">
+              <i data-lucide="play" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Test</span>
+            </a>
+          </footer>
+        </article>
+
+      </section>
+
+      <!-- Quick Configuration Card -->
+      <section aria-label="Quick Agent Configuration" class="px-gutter-lg">
+        <article class="bg-surface-card border border-border rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 id="quick-config-title" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Configure Nova</h2>
+              <p id="quick-config-role" class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">General Customer Support</p>
+            </div>
+            <span id="save-toast" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm" data-design-text-token="label-sm">
+              <i data-lucide="check" class="w-3 h-3" aria-hidden="true"></i>
+              Saved
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="mobile-confidence" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Escalation Confidence Threshold</label>
+              <span id="mobile-confidence-val" class="font-label text-label-sm text-on-primary-soft tabular-nums" data-design-text-token="label-sm">70%</span>
+            </div>
+            <input id="mobile-confidence" type="range" min="40" max="95" value="70" class="w-full accent-primary cursor-pointer">
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../ai-agent-playground/AIAgentPlayground.html" class="flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface hover:bg-neutral-subtle font-label text-label-md shrink-0" data-design-text-token="label-md">
+              <i data-lucide="flask-conical" class="w-3.5 h-3.5 text-on-surface-muted" aria-hidden="true"></i>
+              <span>Playground</span>
+            </a>
+            <button id="mobile-save-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer shrink-0" data-design-text-token="label-md">
+              <span>Save Changes</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Mobile Admin Navigation -->
+    <nav aria-label="Mobile admin navigation" class="sticky bottom-0 z-20 bg-surface-card border-t border-border px-gutter-sm py-gutter-xs grid grid-cols-4 gap-1">
+      <a href="../main-dashboard-mobile/MainDashboardMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-on-surface-muted hover:text-on-surface transition-colors">
+        <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Overview</span>
+      </a>
+      <a href="../conversation-inbox-mobile/ConversationInboxMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-on-surface-muted hover:text-on-surface transition-colors">
+        <i data-lucide="inbox" class="w-4 h-4" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Inbox</span>
+      </a>
+      <a href="../human-handover-mobile/HumanHandoverMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-on-surface-muted hover:text-on-surface transition-colors">
+        <i data-lucide="user-check" class="w-4 h-4" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Handover</span>
+      </a>
+      <a href="../analytics-mobile/AnalyticsMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-on-surface-muted hover:text-on-surface transition-colors">
+        <i data-lucide="bar-chart-3" class="w-4 h-4" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Analytics</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var agents = {
+        Nova: { role: 'General Customer Support', threshold: 70 },
+        Ava: { role: 'E-commerce Support', threshold: 75 },
+        Alex: { role: 'Technical Support', threshold: 65 }
+      };
+
+      var titleEl = document.getElementById('quick-config-title');
+      var roleEl = document.getElementById('quick-config-role');
+      var sliderEl = document.getElementById('mobile-confidence');
+      var valEl = document.getElementById('mobile-confidence-val');
+      var saveToast = document.getElementById('save-toast');
+
+      document.querySelectorAll('.edit-agent-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var name = btn.getAttribute('data-agent');
+          var data = agents[name];
+          if (!data) return;
+
+          document.querySelectorAll('.agent-card').forEach(function (card) {
+            if (card.getAttribute('data-agent-card') === name) {
+              card.classList.add('border-primary');
+              card.classList.remove('border-border');
+            } else {
+              card.classList.remove('border-primary');
+              card.classList.add('border-border');
+            }
+          });
+
+          if (titleEl) titleEl.textContent = 'Configure ' + name;
+          if (roleEl) roleEl.textContent = data.role;
+          if (sliderEl) sliderEl.value = data.threshold;
+          if (valEl) valEl.textContent = data.threshold + '%';
+          if (saveToast) saveToast.classList.add('hidden');
+        });
+      });
+
+      if (sliderEl && valEl) {
+        sliderEl.addEventListener('input', function () {
+          valEl.textContent = sliderEl.value + '%';
+        });
+      }
+
+      var saveBtn = document.getElementById('mobile-save-btn');
+      if (saveBtn && saveToast) {
+        saveBtn.addEventListener('click', function () {
+          saveToast.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

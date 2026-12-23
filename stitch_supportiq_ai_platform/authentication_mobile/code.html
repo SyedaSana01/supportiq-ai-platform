@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentication (Mobile) — SupportIQ AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#5046E5',
+        'primary-soft': '#F1F0FF',
+        'on-primary-soft': '#321ED2',
+        'surface': '#F8FAFC',
+        'on-surface': '#111827',
+        'surface-card': '#FFFFFF',
+        'on-surface-muted': '#64748B',
+        'border': '#E5E7EB',
+        'neutral-subtle': '#F1F5F9',
+        'on-neutral-subtle': '#334155',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-soft': '#DCFCE7',
+        'on-success-soft': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#111827',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'danger': '#EF4444',
+        'on-danger': '#1C1C1C',
+        'danger-soft': '#FEE2E2',
+        'on-danger-soft': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Brand Header -->
+    <header class="h-14 px-gutter-lg bg-surface-card border-b border-border flex items-center justify-between gap-gutter-sm sticky top-0 z-20">
+      <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm min-w-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+          <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+        </span>
+        <span class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">SupportIQ AI</span>
+      </a>
+
+      <a href="../landing-page/LandingPage.html" class="font-label text-label-sm text-on-surface-muted hover:text-on-surface shrink-0" data-design-text-token="label-sm">Back to site</a>
+    </header>
+
+    <!-- Main Auth Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-xl flex flex-col gap-gutter-md max-w-md w-full mx-auto">
+
+      <!-- Auth Mode Switcher -->
+      <div class="flex items-center gap-1 p-1 rounded-md bg-surface-card border border-border" role="tablist" aria-label="Authentication views">
+        <button type="button" role="tab" aria-selected="true" data-auth-tab="login" class="m-auth-tab flex-1 px-gutter-sm py-1.5 rounded bg-primary-soft text-on-primary-soft font-label text-label-sm cursor-pointer shrink-0" data-design-text-token="label-sm">Login</button>
+        <button type="button" role="tab" aria-selected="false" data-auth-tab="signup" class="m-auth-tab flex-1 px-gutter-sm py-1.5 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm cursor-pointer shrink-0" data-design-text-token="label-sm">Sign up</button>
+        <button type="button" role="tab" aria-selected="false" data-auth-tab="forgot" class="m-auth-tab flex-1 px-gutter-sm py-1.5 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm cursor-pointer shrink-0" data-design-text-token="label-sm">Reset</button>
+        <button type="button" role="tab" aria-selected="false" data-auth-tab="verify" class="m-auth-tab flex-1 px-gutter-sm py-1.5 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm cursor-pointer shrink-0" data-design-text-token="label-sm">Verify</button>
+      </div>
+
+      <!-- View 1: Login -->
+      <section id="view-login" class="m-auth-view bg-surface-card border border-border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Welcome back</h1>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Sign in to your SupportIQ AI workspace</p>
+        </header>
+
+        <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface hover:bg-neutral-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors cursor-pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+          </svg>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue with Google</span>
+        </button>
+
+        <div class="relative flex items-center">
+          <div class="flex-grow border-t border-border"></div>
+          <span class="px-gutter-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">or email</span>
+          <div class="flex-grow border-t border-border"></div>
+        </div>
+
+        <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="m-login-email" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Work Email</label>
+            <input id="m-login-email" type="email" value="sarah.jenkins@dermviya.com" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="m-login-password" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Password</label>
+              <button type="button" data-switch-view="forgot" class="m-switch-btn font-label text-label-sm text-primary hover:text-primary-hover cursor-pointer" data-design-text-token="label-sm">Forgot?</button>
+            </div>
+            <input id="m-login-password" type="password" value="••••••••••••" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+            <input type="checkbox" checked class="w-4 h-4 rounded border-border text-primary focus:ring-primary cursor-pointer">
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Remember me for 30 days</span>
+          </label>
+
+          <a href="../main-dashboard-mobile/MainDashboardMobile.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign in</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+        </form>
+
+        <p class="text-center font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          New to SupportIQ?
+          <button type="button" data-switch-view="signup" class="m-switch-btn font-label text-label-md text-primary hover:text-primary-hover cursor-pointer" data-design-text-token="label-md">Create account</button>
+        </p>
+      </section>
+
+      <!-- View 2: Sign Up -->
+      <section id="view-signup" class="m-auth-view hidden bg-surface-card border border-border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Create workspace</h2>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">14-day free trial — no credit card required</p>
+        </header>
+
+        <form class="flex flex-col gap-gutter-sm" onsubmit="return false;">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="m-su-name" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Full Name</label>
+            <input id="m-su-name" type="text" placeholder="Sarah Jenkins" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="m-su-company" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Company</label>
+            <input id="m-su-company" type="text" placeholder="Dermviya" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="m-su-email" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Work Email</label>
+            <input id="m-su-email" type="email" placeholder="you@company.com" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="m-su-pass" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Password</label>
+            <input id="m-su-pass" type="password" placeholder="Minimum 8 characters" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <a href="../onboarding/Onboarding.html" class="mt-1 w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Create account</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+        </form>
+      </section>
+
+      <!-- View 3: Forgot Password -->
+      <section id="view-forgot" class="m-auth-view hidden bg-surface-card border border-border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Reset password</h2>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Enter your work email for a secure reset link.</p>
+        </header>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="m-reset-email" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Work Email</label>
+          <input id="m-reset-email" type="email" value="sarah.jenkins@dermviya.com" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+        <button type="button" data-switch-view="verify" class="m-switch-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer" data-design-text-token="label-lg">Send reset link</button>
+      </section>
+
+      <!-- View 4: Verify Email -->
+      <section id="view-verify" class="m-auth-view hidden bg-surface-card border border-border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md text-center">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary-soft text-on-primary-soft mx-auto">
+          <i data-lucide="mail-check" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Check your inbox</h2>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">We sent a 6-digit code to sarah.jenkins@dermviya.com</p>
+        </div>
+        <input type="text" value="482 910" aria-label="Verification code" class="w-full text-center tracking-widest px-gutter-md py-gutter-sm rounded bg-surface border border-border text-on-surface font-mono text-title-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <a href="../main-dashboard-mobile/MainDashboardMobile.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">Verify &amp; Continue</a>
+      </section>
+
+      <!-- Trust Note -->
+      <p class="text-center font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+        Trusted by international SaaS &amp; e-commerce teams.
+      </p>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.m-auth-tab');
+      var views = document.querySelectorAll('.m-auth-view');
+
+      function switchAuthView(name) {
+        tabs.forEach(function (t) {
+          var active = t.getAttribute('data-auth-tab') === name;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.className = active
+            ? 'm-auth-tab flex-1 px-gutter-sm py-1.5 rounded bg-primary-soft text-on-primary-soft font-label text-label-sm cursor-pointer shrink-0'
+            : 'm-auth-tab flex-1 px-gutter-sm py-1.5 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm cursor-pointer shrink-0';
+        });
+        views.forEach(function (v) {
+          if (v.id === 'view-' + name) {
+            v.classList.remove('hidden');
+          } else {
+            v.classList.add('hidden');
+          }
+        });
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          switchAuthView(t.getAttribute('data-auth-tab'));
+        });
+      });
+
+      document.querySelectorAll('.m-switch-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchAuthView(btn.getAttribute('data-switch-view'));
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

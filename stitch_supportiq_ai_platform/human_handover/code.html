@@ -1,0 +1,643 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Human Handover — SupportIQ AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#5046E5',
+        'primary-soft': '#F1F0FF',
+        'on-primary-soft': '#321ED2',
+        'surface': '#F8FAFC',
+        'on-surface': '#111827',
+        'surface-card': '#FFFFFF',
+        'on-surface-muted': '#64748B',
+        'border': '#E5E7EB',
+        'neutral-subtle': '#F1F5F9',
+        'on-neutral-subtle': '#334155',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-soft': '#DCFCE7',
+        'on-success-soft': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#111827',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'danger': '#EF4444',
+        'on-danger': '#1C1C1C',
+        'danger-soft': '#FEE2E2',
+        'on-danger-soft': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-on-surface/30 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-surface-card border-r border-border flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-16 px-gutter-xl flex items-center justify-between border-b border-border">
+          <a href="../main-dashboard/MainDashboard.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"></path>
+              </svg>
+            </span>
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">SupportIQ AI</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-muted hover:bg-neutral-subtle hover:text-on-surface">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../main-dashboard/MainDashboard.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:bg-neutral-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+            </span>
+          </a>
+
+          <a href="../ai-agent-management/AIAgentManagement.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:bg-neutral-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="bot" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">AI Agents</span>
+            </span>
+          </a>
+
+          <a href="../knowledge-base/KnowledgeBase.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:bg-neutral-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="book-open" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Knowledge Base</span>
+            </span>
+          </a>
+
+          <a href="../conversation-inbox/ConversationInbox.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:bg-neutral-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="inbox" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Conversations</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary-soft text-on-primary-soft tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">12</span>
+            </span>
+          </a>
+
+          <a href="../human-handover/HumanHandover.html" aria-current="page" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-primary-soft text-on-primary-soft transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="user-check" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Human Handover</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-warning-soft text-on-warning-soft tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">4</span>
+            </span>
+          </a>
+
+          <a href="../analytics/Analytics.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:bg-neutral-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="bar-chart-3" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Analytics</span>
+            </span>
+          </a>
+
+          <a href="../integrations/Integrations.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:bg-neutral-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="blocks" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Integrations</span>
+            </span>
+          </a>
+
+          <a href="../settings-billing/SettingsBilling.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:bg-neutral-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Sidebar -->
+      <div class="p-gutter-md border-t border-border flex flex-col gap-gutter-md">
+        <a href="../public-customer-chat/PublicCustomerChat.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:bg-neutral-subtle hover:text-on-surface transition-colors duration-state-change">
+          <i data-lucide="help-circle" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Help Centre</span>
+        </a>
+
+        <div class="px-gutter-md py-gutter-md rounded bg-surface border border-border flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Professional Plan</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">2,486 / 10,000 monthly chats</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-md px-gutter-sm py-gutter-xs">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md shrink-0" data-design-text-token="label-md">SJ</span>
+          <div class="min-w-0 flex-1">
+            <p class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">Sarah Jenkins</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">Admin · Dermviya</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Navigation Bar -->
+      <header class="h-16 bg-surface-card border-b border-border px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-lg sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-card border border-border text-on-surface hover:bg-neutral-subtle shrink-0">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+          <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Human Handover</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md flex-1 justify-end max-w-2xl">
+          <div class="hidden sm:block w-full max-w-xs">
+            <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-full">
+              <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search</span>
+              <span aria-hidden="true" class="absolute left-3 text-on-surface-muted pointer-events-none">
+                <i data-lucide="search" class="w-4 h-4"></i>
+              </span>
+              <input type="search" placeholder="Search conversations, agents, docs..." class="w-full pl-9 pr-gutter-md py-gutter-sm rounded bg-surface border border-border text-on-surface font-body text-body-sm placeholder:text-on-surface-muted focus:bg-surface-card focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+            </label>
+          </div>
+
+          <button type="button" class="hidden md:inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-card border border-border text-on-surface hover:bg-neutral-subtle transition-colors duration-state-change cursor-pointer shrink-0">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Dermviya Global</span>
+            <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-on-surface-muted" aria-hidden="true"></i>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface-card text-on-surface-muted border border-border hover:bg-neutral-subtle hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change cursor-pointer shrink-0">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" aria-label="Account menu" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover transition-colors duration-state-change cursor-pointer shrink-0">
+            <span data-design-text-token="label-md">SJ</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl max-w-[1440px] w-full mx-auto">
+
+        <!-- Page Header -->
+        <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Escalation Queue</h2>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-soft text-on-warning-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4 Pending</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              Review AI-escalated conversations, inspect automated summaries, and route tickets to human specialists.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface-card text-on-surface border border-border hover:bg-neutral-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors cursor-pointer shrink-0">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-on-surface-muted" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Routing Rules</span>
+            </button>
+            <button id="claim-next-btn" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors cursor-pointer shrink-0">
+              <i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Claim Next Ticket</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- KPI Summary Row -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg">
+          <article class="bg-surface-card border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Pending Handovers</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-soft text-on-warning-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Avg 1m 42s</span>
+            </div>
+            <p class="font-display text-display-lg-mobile text-on-surface tabular-nums" data-design-text-token="display-lg-mobile">4</p>
+          </article>
+
+          <article class="bg-surface-card border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">SLA Compliance (&lt; 5m)</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+1.8%</span>
+            </div>
+            <p class="font-display text-display-lg-mobile text-on-surface tabular-nums" data-design-text-token="display-lg-mobile">96.4%</p>
+          </article>
+
+          <article class="bg-surface-card border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Specialists Online</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+            </div>
+            <p class="font-display text-display-lg-mobile text-on-surface tabular-nums" data-design-text-token="display-lg-mobile">6</p>
+          </article>
+
+          <article class="bg-surface-card border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Top Escalation Reason</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">38%</span>
+            </div>
+            <p class="font-headline text-headline-md text-on-surface pt-1" data-design-text-token="headline-md">Billing &amp; Refunds</p>
+          </article>
+        </section>
+
+        <!-- Two-Column Handover Queue + AI Brief -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: Escalated Conversations Queue -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <!-- Filter Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="inline-flex items-center p-1 rounded-md bg-surface-card border border-border">
+                <button type="button" data-filter="all" class="queue-filter-btn px-gutter-md py-1 rounded bg-primary-soft text-on-primary-soft font-label text-label-sm cursor-pointer shrink-0" data-design-text-token="label-sm">All (4)</button>
+                <button type="button" data-filter="unassigned" class="queue-filter-btn px-gutter-md py-1 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm cursor-pointer shrink-0" data-design-text-token="label-sm">Unassigned (2)</button>
+                <button type="button" data-filter="high" class="queue-filter-btn px-gutter-md py-1 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm cursor-pointer shrink-0" data-design-text-token="label-sm">High Priority (2)</button>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Sorted by wait time</span>
+            </div>
+
+            <!-- Queue Items -->
+            <div class="flex flex-col gap-gutter-md">
+
+              <!-- Item 1 -->
+              <article data-ticket-id="1" data-priority="high" data-assigned="false" class="queue-item bg-surface-card border-2 border-primary rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm cursor-pointer transition-colors">
+                <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md shrink-0" data-design-text-token="label-md">ER</span>
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Elena Rostova</p>
+                      <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Order #DRM-48291 · Nova (General Support)</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-danger-soft text-on-danger-soft font-label text-label-sm" data-design-text-token="label-sm">High Priority</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-soft text-on-warning-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">1m 18s wait</span>
+                  </div>
+                </div>
+                <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">&#34;I was charged twice for my Hydration Serum subscription renewal. Can someone refund the duplicate?&#34;</p>
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-1 border-t border-border">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded bg-neutral-subtle text-on-neutral-subtle font-label text-label-sm" data-design-text-token="label-sm">Trigger: Sensitive billing / refund</span>
+                    <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">41% conf.</span>
+                  </div>
+                  <button type="button" class="claim-btn inline-flex items-center gap-1 px-gutter-md py-1 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-sm transition-colors cursor-pointer shrink-0" data-design-text-token="label-sm">Claim Ticket</button>
+                </div>
+              </article>
+
+              <!-- Item 2 -->
+              <article data-ticket-id="2" data-priority="high" data-assigned="false" class="queue-item bg-surface-card border border-border hover:border-primary/50 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm cursor-pointer transition-colors">
+                <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md shrink-0" data-design-text-token="label-md">MV</span>
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Marcus Vance</p>
+                      <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Wholesale Portal · Alex (Technical Support)</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-danger-soft text-on-danger-soft font-label text-label-sm" data-design-text-token="label-sm">High Priority</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-soft text-on-warning-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2m 05s wait</span>
+                  </div>
+                </div>
+                <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">&#34;Our Okta SAML metadata XML is returning a 403 signature mismatch on login.&#34;</p>
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-1 border-t border-border">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded bg-neutral-subtle text-on-neutral-subtle font-label text-label-sm" data-design-text-token="label-sm">Trigger: Low AI confidence</span>
+                    <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">34% conf.</span>
+                  </div>
+                  <button type="button" class="claim-btn inline-flex items-center gap-1 px-gutter-md py-1 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-sm transition-colors cursor-pointer shrink-0" data-design-text-token="label-sm">Claim Ticket</button>
+                </div>
+              </article>
+
+              <!-- Item 3 -->
+              <article data-ticket-id="3" data-priority="normal" data-assigned="true" class="queue-item bg-surface-card border border-border hover:border-primary/50 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm cursor-pointer transition-colors">
+                <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md shrink-0" data-design-text-token="label-md">PN</span>
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Priya Nair</p>
+                      <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Order #DRM-48104 · Ava (E-commerce Support)</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm" data-design-text-token="label-sm">Assigned: Sarah J.</span>
+                  </div>
+                </div>
+                <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">&#34;The glass dropper arrived cracked. I&#39;d like to speak with a specialist to arrange a replacement.&#34;</p>
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-1 border-t border-border">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded bg-neutral-subtle text-on-neutral-subtle font-label text-label-sm" data-design-text-token="label-sm">Trigger: Customer requested human</span>
+                    <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">82% conf.</span>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">In progress</span>
+                </div>
+              </article>
+
+              <!-- Item 4 -->
+              <article data-ticket-id="4" data-priority="normal" data-assigned="true" class="queue-item bg-surface-card border border-border hover:border-primary/50 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm cursor-pointer transition-colors">
+                <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md shrink-0" data-design-text-token="label-md">LO</span>
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Liam O&#39;Connor</p>
+                      <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">B2B Clinic · Nova (General Support)</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm" data-design-text-token="label-sm">Assigned: David K.</span>
+                  </div>
+                </div>
+                <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">&#34;Can you apply our EU VAT reverse-charge certificate retroactively to Q4 invoices?&#34;</p>
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-1 border-t border-border">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded bg-neutral-subtle text-on-neutral-subtle font-label text-label-sm" data-design-text-token="label-sm">Trigger: Unsupported question</span>
+                    <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">28% conf.</span>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">In progress</span>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Right Column: AI Handover Brief & Routing Rules -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-xl lg:sticky lg:top-24">
+
+            <!-- AI Handover Brief Inspector -->
+            <article class="bg-surface-card border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-border pb-gutter-md">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">AI Handover Brief</h3>
+                  <p id="brief-customer-meta" class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Elena Rostova · elena.r@example.com</p>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm" data-design-text-token="label-sm">
+                  <i data-lucide="sparkles" class="w-3 h-3" aria-hidden="true"></i>
+                  Auto-Summary
+                </span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">What the AI already checked</span>
+                <ul id="brief-summary-list" class="flex flex-col gap-gutter-xs text-on-surface-muted font-body text-body-sm list-disc pl-5">
+                  <li>Verified order <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">#DRM-48291</span> ($68.00) renewed on Dec 22.</li>
+                  <li>Detected two pending Stripe authorizations within 4 minutes.</li>
+                  <li>Escalated automatically per Billing &amp; Refund policy (&gt;$50).</li>
+                </ul>
+              </div>
+
+              <div class="p-gutter-md rounded bg-surface border border-border flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Recommended Next Action</span>
+                <p id="brief-recommendation" class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                  Void the duplicate pending Stripe charge in Billing Portal and send refund confirmation.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+                <button type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors cursor-pointer shrink-0" data-design-text-token="label-md">
+                  <i data-lucide="message-square" class="w-4 h-4" aria-hidden="true"></i>
+                  Open in Inbox
+                </button>
+                <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-surface-card border border-border text-on-surface hover:bg-neutral-subtle font-label text-label-md transition-colors cursor-pointer shrink-0" data-design-text-token="label-md">
+                  Return to AI
+                </button>
+              </div>
+            </article>
+
+            <!-- Escalation Thresholds -->
+            <article class="bg-surface-card border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+              <header>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Auto-Escalation Triggers</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Active rules across all Dermviya AI agents</p>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <label class="flex items-center justify-between gap-gutter-md p-gutter-md rounded bg-surface border border-border cursor-pointer">
+                  <div>
+                    <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Confidence below 65%</p>
+                    <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Handover before guessing on low-confidence queries</p>
+                  </div>
+                  <input type="checkbox" checked class="w-4 h-4 rounded border-border text-primary focus:ring-primary cursor-pointer">
+                </label>
+
+                <label class="flex items-center justify-between gap-gutter-md p-gutter-md rounded bg-surface border border-border cursor-pointer">
+                  <div>
+                    <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Billing &amp; Refund Disputes</p>
+                    <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Always route duplicate charges or disputes to humans</p>
+                  </div>
+                  <input type="checkbox" checked class="w-4 h-4 rounded border-border text-primary focus:ring-primary cursor-pointer">
+                </label>
+
+                <label class="flex items-center justify-between gap-gutter-md p-gutter-md rounded bg-surface border border-border cursor-pointer">
+                  <div>
+                    <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Explicit Human Request</p>
+                    <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Escalate immediately when a customer asks for an agent</p>
+                  </div>
+                  <input type="checkbox" checked class="w-4 h-4 rounded border-border text-primary focus:ring-primary cursor-pointer">
+                </label>
+              </div>
+            </article>
+
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Sidebar toggle
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      // Brief data map
+      var briefs = {
+        '1': {
+          meta: 'Elena Rostova · elena.r@example.com',
+          bullets: [
+            'Verified order #DRM-48291 ($68.00) renewed on Dec 22.',
+            'Detected two pending Stripe authorizations within 4 minutes.',
+            'Escalated automatically per Billing & Refund policy (>$50).'
+          ],
+          rec: 'Void the duplicate pending Stripe charge in Billing Portal and send refund confirmation.'
+        },
+        '2': {
+          meta: 'Marcus Vance · mvance@lumina-clinic.io',
+          bullets: [
+            'Checked SSO documentation for Okta SAML 2.0 setup.',
+            'Customer shared 403 signature mismatch error log.',
+            'Escalated to Technical Support due to 34% AI confidence.'
+          ],
+          rec: 'Inspect tenant ACS URL and re-upload updated X.509 signing certificate.'
+        },
+        '3': {
+          meta: 'Priya Nair · priya.nair@example.com',
+          bullets: [
+            'Confirmed delivery of order #DRM-48104 on Dec 21.',
+            'Customer requested a human specialist for damaged item photo review.'
+          ],
+          rec: 'Issue zero-cost replacement shipment for Hydration Serum 30ml.'
+        },
+        '4': {
+          meta: "Liam O'Connor · billing@nordicderm.eu",
+          bullets: [
+            'Customer provided EU VAT ID IE-3948102A.',
+            'Retroactive Q4 invoice adjustment requires Finance admin approval.'
+          ],
+          rec: 'Verify VAT ID via VIES and issue credit note for Q4 invoices.'
+        }
+      };
+
+      var items = document.querySelectorAll('.queue-item');
+      var briefMeta = document.getElementById('brief-customer-meta');
+      var briefList = document.getElementById('brief-summary-list');
+      var briefRec = document.getElementById('brief-recommendation');
+
+      items.forEach(function (item) {
+        item.addEventListener('click', function () {
+          items.forEach(function (el) {
+            el.classList.remove('border-2', 'border-primary');
+            el.classList.add('border', 'border-border');
+          });
+          item.classList.remove('border', 'border-border');
+          item.classList.add('border-2', 'border-primary');
+
+          var id = item.getAttribute('data-ticket-id');
+          var data = briefs[id];
+          if (data) {
+            briefMeta.textContent = data.meta;
+            briefList.innerHTML = '';
+            data.bullets.forEach(function (b) {
+              var li = document.createElement('li');
+              li.textContent = b;
+              briefList.appendChild(li);
+            });
+            briefRec.textContent = data.rec;
+          }
+        });
+      });
+
+      // Claim Ticket buttons
+      document.querySelectorAll('.claim-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          btn.textContent = 'Assigned to You';
+          btn.classList.remove('bg-primary', 'text-on-primary', 'hover:bg-primary-hover');
+          btn.classList.add('bg-success-soft', 'text-on-success-soft');
+        });
+      });
+
+      // Queue filter buttons
+      var filterBtns = document.querySelectorAll('.queue-filter-btn');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('bg-primary-soft', active);
+            b.classList.toggle('text-on-primary-soft', active);
+            b.classList.toggle('text-on-surface-muted', !active);
+          });
+          items.forEach(function (item) {
+            var show = true;
+            if (filter === 'unassigned') show = item.getAttribute('data-assigned') === 'false';
+            if (filter === 'high') show = item.getAttribute('data-priority') === 'high';
+            item.classList.toggle('hidden', !show);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
